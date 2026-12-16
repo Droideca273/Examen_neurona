@@ -1,1 +1,1 @@
-una_entrada = [[3],1]
+una_entrada = [3],1
