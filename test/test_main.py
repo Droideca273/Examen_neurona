@@ -1,6 +1,6 @@
 import pytest
-from src.main import create_neuron
-from src.main import weighted_sum
+from create_neuron import create_neuron
+from create_neuron import weighted_sum
 
 
 @pytest.mark.forward
