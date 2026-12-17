@@ -1,1 +1,0 @@
-una_entrada = [3],1

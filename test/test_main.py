@@ -1,20 +1,15 @@
 import pytest
+
+import casosTest.casos_test_neurona as casosTest
 from create_neuron import create_neuron
-from create_neuron import weighted_sum
 
 
-@pytest.mark.forward
-def test_single():
-    assert weighted_sum(create_neuron([3], 1), [2]) == 7
-
-@pytest.mark.forward
+@pytest.mark.varias_emtradas
 @pytest.mark.parametrize(
-    "inputs, weights, bias, expected",
+    "entrada, resultado",
     [
-        ([1, 2, 3], [0.5, 1, -1], 2, 1.5),
-        ([2, -1], [-1, 3], 0, -5),
-        ([1, 1], [1, 1], -2, 0)
-    ]
+        (casosTest.una_entrada,[3,1]),
+    ],
 )
-def test_parametrized(inputs, weights, bias, expected):
-    assert weighted_sum(create_neuron(weights, bias), inputs) == expected
+def test_parametrized(entrada, resultado):
+    assert create_neuron(entrada) == resultado
